@@ -11,7 +11,7 @@ WEB=Path(__file__).resolve().parent/'web'
 mimetypes.add_type('text/javascript','.mjs')
 mimetypes.add_type('application/wasm','.wasm')
 app=Flask(__name__,static_folder=None)
-app.config.update(MAX_CONTENT_LENGTH=1800000,TRUSTED_HOSTS=['127.0.0.1','localhost','[::1]'])
+app.config.update(MAX_CONTENT_LENGTH=1800000, TRUSTED_HOSTS=['127.0.0.1', 'localhost', '[::1]', 'handspeak-innovation.onrender.com'])
 logging.getLogger('werkzeug').setLevel(logging.WARNING)
 def cloud_key():
     return os.getenv('HANDSPEAK_GOOGLE_SPEECH_KEY','').strip()
