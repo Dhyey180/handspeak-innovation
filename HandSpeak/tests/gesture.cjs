@@ -1,0 +1,25 @@
+const {inspect,Hold,normalize,chart}=require('../web/core.js')
+const assert=require('node:assert/strict')
+const sample=[[0,100],[-25,77],[-52,55],[-78,50],[-110,42],[-47,0],[-48,-42],[-48,-68],[-46,-91],[0,0],[-5,13],[0,35],[0,45],[27,4],[28,16],[25,36],[20,49],[50,10],[55,28],[51,38],[44,44]].map(([x,y])=>({x,y}))
+const reverse=sample.map(v=>({x:720-v.x*2,y:v.y*2+360}))
+assert.equal(inspect(sample).label,'L')
+assert.equal(inspect(reverse).label,'L')
+assert.deepEqual(normalize(sample),normalize(reverse))
+assert.equal(inspect(sample,[],'Numbers').label,'1')
+assert.equal(Object.keys(chart).length,36)
+let g=new Hold()
+assert.equal([0,180,410,760,890,1100].filter(t=>g.tick('L',t).accept).length,1)
+g.tick('',1200);g.tick('',1550)
+assert.equal([1600,1800,2100,2350,2460].filter(t=>g.tick('L',t).accept).length,1)
+assert.equal(g.tick('',2500).accept,false)
+// Landmark coordinates from public MediaPipe example images (see README.md).
+const examples={"thumb_up":[[243,273],[243,218],[220,167],[191,132],[181,102],[156,192],[129,190],[169,206],[184,209],[151,224],[131,226],[177,236],[181,228],[151,252],[131,255],[172,261],[178,252],[151,278],[137,285],[163,285],[169,280]],"pointing_up":[[172,280],[194,250],[207,211],[189,189],[159,187],[169,166],[172,124],[174,98],[171,74],[141,178],[150,159],[165,196],[164,210],[120,195],[129,184],[147,216],[145,224],[100,216],[110,203],[127,222],[127,231]],"victory":[[177,292],[207,258],[215,214],[180,190],[146,181],[191,163],[197,117],[198,88],[199,62],[160,167],[151,114],[145,80],[138,51],[135,184],[124,158],[143,191],[155,216],[114,208],[106,184],[122,203],[135,222]],"fist":[[170,234],[218,197],[255,153],[246,113],[201,113],[218,107],[225,75],[223,117],[217,130],[184,112],[190,87],[197,135],[194,137],[154,122],[161,96],[171,140],[167,145],[124,132],[138,116],[147,141],[141,145]]}
+function recognize(key,mode){return inspect(examples[key].map(([x,y])=>({x,y})),[],mode).label}
+assert.equal(recognize('thumb_up','Quick signs'),'Thumbs up')
+assert.equal(recognize('thumb_up','Letters'),'')
+assert.equal(recognize('pointing_up','Numbers'),'1')
+assert.equal(recognize('victory','Numbers'),'2')
+assert.equal(recognize('victory','Letters'),'V')
+assert.equal(recognize('fist','Numbers'),'')
+console.log('Mirror, size, digit, debounce, repeat and sample landmark tests passed.')
+
